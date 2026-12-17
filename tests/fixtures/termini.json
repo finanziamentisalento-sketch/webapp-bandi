@@ -1,0 +1,68 @@
+{
+  "stato_incentivo": [
+    {"id": 2368, "slug": "aperto", "name": "Aperto", "parent": 0},
+    {"id": 2369, "slug": "chiuso", "name": "Chiuso", "parent": 0},
+    {"id": 2370, "slug": "in-scadenza", "name": "In scadenza", "parent": 0},
+    {"id": 2371, "slug": "in-definizione", "name": "In definizione", "parent": 0},
+    {"id": 2372, "slug": "non-definito", "name": "Non definito", "parent": 0},
+    {"id": 2373, "slug": "prossima-apertura", "name": "Prossima Apertura", "parent": 0},
+    {"id": 2537, "slug": "si-prevede-prossima-riapertura", "name": "Si prevede prossima Riapertura", "parent": 0}
+  ],
+  "regione": [
+    {"id": 21, "slug": "abruzzo", "name": "Abruzzo", "parent": 0},
+    {"id": 22, "slug": "basilicata", "name": "Basilicata", "parent": 0},
+    {"id": 23, "slug": "calabria", "name": "Calabria", "parent": 0},
+    {"id": 24, "slug": "campania", "name": "Campania", "parent": 0},
+    {"id": 25, "slug": "emilia-romagna", "name": "Emilia-Romagna", "parent": 0},
+    {"id": 26, "slug": "friuli-venezia-giulia", "name": "Friuli-Venezia Giulia", "parent": 0},
+    {"id": 27, "slug": "puglia", "name": "Puglia", "parent": 0},
+    {"id": 28, "slug": "lazio", "name": "Lazio", "parent": 0},
+    {"id": 29, "slug": "liguria", "name": "Liguria", "parent": 0},
+    {"id": 30, "slug": "lombardia", "name": "Lombardia", "parent": 0},
+    {"id": 31, "slug": "trentino-alto-adige", "name": "Trentino-Alto Adige", "parent": 0},
+    {"id": 1647, "slug": "trentino-alto-adige-2", "name": "Trentino-Alto Adige", "parent": 0},
+    {"id": 32, "slug": "marche", "name": "Marche", "parent": 0},
+    {"id": 33, "slug": "valle-d-aosta", "name": "Valle d'Aosta", "parent": 0},
+    {"id": 1648, "slug": "valle-d-aosta-2", "name": "Valle d'Aosta", "parent": 0},
+    {"id": 34, "slug": "molise", "name": "Molise", "parent": 0},
+    {"id": 35, "slug": "piemonte", "name": "Piemonte", "parent": 0},
+    {"id": 36, "slug": "sardegna", "name": "Sardegna", "parent": 0},
+    {"id": 37, "slug": "sicilia", "name": "Sicilia", "parent": 0},
+    {"id": 38, "slug": "toscana", "name": "Toscana", "parent": 0},
+    {"id": 40, "slug": "umbria", "name": "Umbria", "parent": 0},
+    {"id": 41, "slug": "veneto", "name": "Veneto", "parent": 0}
+  ],
+  "dimensione_impresa": [
+    {"id": 1697, "slug": "micro", "name": "Micro impresa", "parent": 0},
+    {"id": 1698, "slug": "piccola", "name": "Piccola impresa", "parent": 0},
+    {"id": 1699, "slug": "media", "name": "Media impresa", "parent": 0},
+    {"id": 1700, "slug": "grande", "name": "Grande impresa", "parent": 0}
+  ],
+  "tipo_beneficiari": [
+    {"id": 1341, "slug": "pmi", "name": "PMI", "parent": 0},
+    {"id": 1343, "slug": "grandi-imprese", "name": "Grandi imprese", "parent": 0},
+    {"id": 1348, "slug": "micro-imprese", "name": "Micro imprese", "parent": 0},
+    {"id": 1633, "slug": "start-up-innovative", "name": "Start up innovative", "parent": 0}
+  ],
+  "macro-settori": [
+    {"id": 1602, "slug": "manifattura", "name": "Manifattura", "parent": 0},
+    {"id": 1603, "slug": "ict", "name": "ICT", "parent": 0},
+    {"id": 2544, "slug": "tutti-i-settori", "name": "Tutti i settori", "parent": 0}
+  ],
+  "tipo_agevolazione": [{"id": 1439, "slug": "fondo-perduto", "name": "Fondo perduto", "parent": 0}],
+  "esigenza_finanziaria": [
+    {"id": 47, "slug": "a", "name": "Investimenti", "parent": 0},
+    {"id": 48, "slug": "b", "name": "Ricerca e sviluppo", "parent": 0},
+    {"id": 50, "slug": "c", "name": "Innovazione", "parent": 0},
+    {"id": 51, "slug": "d", "name": "Macchinari", "parent": 0},
+    {"id": 54, "slug": "e", "name": "Digitalizzazione", "parent": 0},
+    {"id": 1705, "slug": "f", "name": "Transizione ecologica", "parent": 0}
+  ],
+  "tipo_richiedente": [{"id": 1373, "slug": "impresa-esistente", "name": "Impresa esistente", "parent": 0}],
+  "obiettivo": [
+    {"id": 1377, "slug": "a", "name": "Crescita", "parent": 0},
+    {"id": 1378, "slug": "b", "name": "Innovazione", "parent": 0},
+    {"id": 1381, "slug": "c", "name": "Sostenibilita", "parent": 0},
+    {"id": 1382, "slug": "d", "name": "Competitivita", "parent": 0}
+  ]
+}
