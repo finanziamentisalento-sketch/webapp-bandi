@@ -12,6 +12,10 @@ class Settings:
     )
     admin_user: str = field(default_factory=lambda: os.environ.get("ADMIN_USER", "admin"))
     admin_password: str = field(default_factory=lambda: os.environ.get("ADMIN_PASSWORD", ""))
+    # Pagina di richiesta della verifica di fattibilita' (da confermare; in fase 4 diventa il form interno)
+    cta_url: str = field(
+        default_factory=lambda: os.environ.get("CTA_URL", "https://finanziamentisalento.com/contatti/")
+    )
     log_level: str = field(default_factory=lambda: os.environ.get("LOG_LEVEL", "INFO"))
     http_timeout: float = 30.0
 

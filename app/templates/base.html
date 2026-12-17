@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titolo %}Bandi e agevolazioni per imprese in Puglia{% endblock %} | FinanziamentiSalento</title>
+<meta name="description" content="{% block descrizione %}Catalogo aggiornato di bandi, incentivi e finanziamenti agevolati per imprese pugliesi e nazionali, con filtri per dimensione, esigenza e settore.{% endblock %}">
+{% block head %}{% endblock %}
+<style>
+  :root { --testo: #1d2733; --tenue: #5b6672; --bordo: #dde3ea; --accento: #0b5c7a; --sfondo: #f6f8fa; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--testo); background: #fff; line-height: 1.5; }
+  header, main, footer { max-width: 1080px; margin: 0 auto; padding: 16px 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--bordo); }
+  header a { color: var(--testo); text-decoration: none; font-weight: 700; }
+  a { color: var(--accento); }
+  h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+  .sottotitolo { color: var(--tenue); margin: 0 0 20px; }
+  .filtri { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; background: var(--sfondo); padding: 14px; border-radius: 10px; }
+  .filtri label { display: block; font-size: .8rem; color: var(--tenue); margin-bottom: 4px; }
+  .filtri select { width: 100%; padding: 8px; border: 1px solid var(--bordo); border-radius: 6px; font: inherit; background: #fff; }
+  .filtri button { align-self: end; padding: 9px; border-radius: 6px; border: 0; background: var(--accento); color: #fff; font: inherit; cursor: pointer; }
+  .conteggio { color: var(--tenue); font-size: .9rem; margin: 16px 0 8px; }
+  .card { border: 1px solid var(--bordo); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .card h2 a { color: var(--testo); text-decoration: none; }
+  .card p { margin: 6px 0; font-size: .95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: .78rem; background: var(--sfondo); border: 1px solid var(--bordo); border-radius: 999px; padding: 2px 10px; }
+  .stato-aperto, .stato-in_scadenza { background: #e6f4ea; border-color: #b7dfc3; color: #1e6b34; }
+  .stato-in_scadenza { background: #fff4e0; border-color: #f2d19b; color: #8a5300; }
+  .stato-sospeso, .stato-prossima_apertura, .stato-non_definito { background: #eef2f6; }
+  .stato-chiuso { background: #fdecea; border-color: #f5c2bd; color: #8c1d18; }
+  .cta { background: var(--sfondo); border-radius: 10px; padding: 16px; margin: 24px 0; }
+  .cta a { display: inline-block; margin-top: 8px; padding: 9px 16px; background: var(--accento); color: #fff; border-radius: 6px; text-decoration: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+  dt { color: var(--tenue); }
+  dd { margin: 0; }
+  footer { color: var(--tenue); font-size: .85rem; border-top: 1px solid var(--bordo); margin-top: 32px; }
+  .htmx-request .conteggio { opacity: .5; }
+  @media (max-width: 600px) { dl { grid-template-columns: 1fr; } dt { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="/">Bandi e agevolazioni</a>
+  <a href="{{ sito_principale }}" rel="noopener">FinanziamentiSalento.com</a>
+</header>
+<main>
+{% block contenuto %}{% endblock %}
+</main>
+<footer>
+  Le informazioni sono una sintesi delle schede di FinanziamentiSalento.com e non sostituiscono il testo dei bandi.
+  Prima di presentare domanda verifica sempre requisiti e scadenze sul sito dell'ente.
+</footer>
+<script src="/static/htmx.min.js" defer></script>
+</body>
+</html>

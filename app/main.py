@@ -9,9 +9,10 @@ from pathlib import Path
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from . import db
+from . import catalog, db
 from .config import get_settings, setup_logging
 from .sync import esegui_sync
 from .wp_client import WPClient
@@ -22,7 +23,31 @@ log = logging.getLogger(__name__)
 
 app = FastAPI(title="Webapp bandi", docs_url=None, redoc_url=None, openapi_url=None)
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
+app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
 basic = HTTPBasic()
+
+SITO_PRINCIPALE = "https://finanziamentisalento.com"
+
+
+def _euro(valore) -> str:
+    if valore is None:
+        return ""
+    v = float(valore)
+    if v >= 1_000_000:
+        testo = f"{v / 1_000_000:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        return f"{testo.removesuffix(',0')} mln €"
+    return f"{v:,.0f} €".replace(",", ".")
+
+
+def _data(valore) -> str:
+    return valore.strftime("%d/%m/%Y") if valore else ""
+
+
+templates.env.filters["euro"] = _euro
+templates.env.filters["data"] = _data
+templates.env.globals["etichette_stato"] = catalog.ETICHETTE_STATO
+templates.env.globals["sito_principale"] = SITO_PRINCIPALE
+templates.env.globals["cta_url"] = settings.cta_url
 
 GRAVITA = {1: "Alta", 2: "Media", 3: "Bassa"}
 
@@ -36,6 +61,32 @@ def verifica_admin(credenziali: HTTPBasicCredentials = Depends(basic)) -> str:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Credenziali non valide",
                             headers={"WWW-Authenticate": "Basic"})
     return credenziali.username
+
+
+@app.get("/", response_class=HTMLResponse)
+def pagina_catalogo(request: Request):
+    filtri = catalog.Filtri.da_query(dict(request.query_params))
+    with db.connessione(settings.database_url) as conn:
+        risultati = catalog.cerca(conn, filtri)
+        esigenze = catalog.opzioni_filtro(conn, "esigenza_finanziaria")
+        settori = catalog.opzioni_filtro(conn, "macro-settori")
+    contesto = {"filtri": filtri, "risultati": risultati, "esigenze": esigenze, "settori": settori,
+                "dimensioni": catalog.DIMENSIONI}
+    # richiesta HTMX: si aggiorna solo l'elenco dei risultati
+    nome = "_risultati.html" if request.headers.get("HX-Request") else "catalogo.html"
+    return templates.TemplateResponse(request, nome, contesto)
+
+
+@app.get("/strumenti/{slug}", response_class=HTMLResponse)
+def pagina_scheda(request: Request, slug: str):
+    with db.connessione(settings.database_url) as conn:
+        s = catalog.scheda(conn, slug)
+    if not s:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Strumento non trovato")
+    termini: dict[str, list[str]] = {}
+    for t in s["termini"]:
+        termini.setdefault(t["tassonomia"], []).append(t["nome"])
+    return templates.TemplateResponse(request, "scheda.html", {"s": s, "termini": termini})
 
 
 @app.get("/health")

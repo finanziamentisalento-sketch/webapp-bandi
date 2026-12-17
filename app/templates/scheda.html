@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titolo %}{{ s.titolo_visibile }}{% endblock %}
+{% block descrizione %}{{ (s.descrizione_breve or s.titolo)[:160] }}{% endblock %}
+{% block head %}<link rel="canonical" href="{{ s.url }}">{% endblock %}
+{% block contenuto %}
+<p><a href="/">← Tutti gli strumenti</a></p>
+<h1>{{ s.titolo_visibile }}</h1>
+<div class="tags"><span class="tag stato-{{ s.stato }}">{{ etichette_stato[s.stato] }}</span></div>
+{% if s.descrizione_breve %}<p>{{ s.descrizione_breve }}</p>{% endif %}
+
+<dl>
+  <dt>Dove</dt><dd>{{ 'Tutta Italia' if s.ambito == 'nazionale' else (s.regioni|join(', ') or 'Da definire') }}{% if s.ambito == 'locale' and s.province %} ({{ s.province|join(', ') }}){% endif %}</dd>
+  {% if s.dimensioni %}<dt>Dimensione impresa</dt><dd>{{ s.dimensioni|join(', ') }}</dd>{% endif %}
+  {% if s.data_apertura %}<dt>Apertura</dt><dd>{{ s.data_apertura|data }}</dd>{% endif %}
+  <dt>Scadenza</dt><dd>{% if s.data_scadenza and s.scadenza_attendibile %}{{ s.data_scadenza|data }}{% elif s.stato in ('aperto', 'in_scadenza') %}A sportello, fino a esaurimento risorse{% else %}Da definire{% endif %}</dd>
+  {% if s.importo_min or s.importo_max %}<dt>Importo</dt><dd>{% if s.importo_min %}da {{ s.importo_min|euro }} {% endif %}{% if s.importo_max %}fino a {{ s.importo_max|euro }}{% endif %}</dd>{% endif %}
+  {% if s.fondo_perduto_perc %}<dt>Fondo perduto</dt><dd>fino al {{ s.fondo_perduto_perc|round|int }}%</dd>{% endif %}
+  {% if s.de_minimis is not none %}<dt>De minimis</dt><dd>{{ 'Sì' if s.de_minimis else 'No' }}</dd>{% endif %}
+  {% for tax, etichetta in [('tipo_agevolazione', 'Tipo di agevolazione'), ('esigenza_finanziaria', 'Esigenze'), ('macro-settori', 'Settori')] %}
+    {% if termini.get(tax) %}<dt>{{ etichetta }}</dt><dd>{{ termini[tax]|join(', ') }}</dd>{% endif %}
+  {% endfor %}
+</dl>
+
+<p><a href="{{ s.url }}" rel="noopener">Leggi la scheda completa su FinanziamentiSalento.com →</a></p>
+
+<div class="cta">
+  <strong>Vuoi sapere se la tua impresa ha i requisiti?</strong>
+  <p>Una verifica di fattibilità mette a confronto il tuo progetto con i requisiti dello strumento.</p>
+  <a href="{{ cta_url }}" rel="noopener">Richiedi la verifica</a>
+</div>
+{% endblock %}

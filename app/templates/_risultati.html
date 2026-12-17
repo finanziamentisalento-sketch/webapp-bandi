@@ -1,0 +1,17 @@
+<p class="conteggio">{{ risultati|length }} strument{{ 'o' if risultati|length == 1 else 'i' }} trovat{{ 'o' if risultati|length == 1 else 'i' }}</p>
+{% for r in risultati %}
+<article class="card">
+  <h2><a href="/strumenti/{{ r.slug }}">{{ r.titolo }}</a></h2>
+  {% if r.descrizione_breve %}<p>{{ r.descrizione_breve }}</p>{% endif %}
+  <div class="tags">
+    <span class="tag stato-{{ r.stato }}">{{ etichette_stato[r.stato] }}</span>
+    <span class="tag">{{ 'Nazionale' if r.ambito == 'nazionale' else (r.regioni|join(', ') or 'Ambito da definire') }}</span>
+    {% if r.data_scadenza and r.scadenza_attendibile %}<span class="tag">Scade il {{ r.data_scadenza|data }}</span>
+    {% elif r.stato in ('aperto', 'in_scadenza') %}<span class="tag">A sportello</span>{% endif %}
+    {% if r.fondo_perduto_perc %}<span class="tag">Fondo perduto fino al {{ r.fondo_perduto_perc|round|int }}%</span>{% endif %}
+    {% if r.importo_max %}<span class="tag">Fino a {{ r.importo_max|euro }}</span>{% endif %}
+  </div>
+</article>
+{% else %}
+<p>Nessuno strumento corrisponde ai filtri scelti. Prova ad allargare la ricerca.</p>
+{% endfor %}

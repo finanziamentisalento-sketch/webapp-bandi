@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block contenuto %}
+<h1>Bandi e agevolazioni per imprese in Puglia</h1>
+<p class="sottotitolo">Strumenti regionali e nazionali, aggiornati dalle schede di FinanziamentiSalento.com.</p>
+
+<form class="filtri" method="get" action="/"
+      hx-get="/" hx-target="#risultati" hx-push-url="true" hx-trigger="change, submit">
+  <div>
+    <label for="stato">Stato</label>
+    <select id="stato" name="stato">
+      <option value="attivi" {% if filtri.stato == 'attivi' %}selected{% endif %}>Aperti</option>
+      <option value="in_arrivo" {% if filtri.stato == 'in_arrivo' %}selected{% endif %}>In arrivo o sospesi</option>
+      <option value="chiusi" {% if filtri.stato == 'chiusi' %}selected{% endif %}>Chiusi</option>
+    </select>
+  </div>
+  <div>
+    <label for="ambito">Dove</label>
+    <select id="ambito" name="ambito">
+      <option value="puglia" {% if filtri.ambito == 'puglia' %}selected{% endif %}>Puglia e nazionali</option>
+      <option value="nazionale" {% if filtri.ambito == 'nazionale' %}selected{% endif %}>Solo nazionali</option>
+      <option value="tutti" {% if filtri.ambito == 'tutti' %}selected{% endif %}>Tutti</option>
+    </select>
+  </div>
+  <div>
+    <label for="dimensione">Dimensione impresa</label>
+    <select id="dimensione" name="dimensione">
+      <option value="">Qualsiasi</option>
+      {% for d in dimensioni %}<option value="{{ d }}" {% if filtri.dimensione == d %}selected{% endif %}>{{ d|capitalize }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="esigenza">Esigenza</label>
+    <select id="esigenza" name="esigenza">
+      <option value="">Qualsiasi</option>
+      {% for e in esigenze %}<option value="{{ e.term_id }}" {% if filtri.esigenza == e.term_id %}selected{% endif %}>{{ e.nome }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="settore">Settore</label>
+    <select id="settore" name="settore">
+      <option value="">Qualsiasi</option>
+      {% for t in settori %}<option value="{{ t.term_id }}" {% if filtri.settore == t.term_id %}selected{% endif %}>{{ t.nome }}</option>{% endfor %}
+    </select>
+  </div>
+  <button type="submit">Filtra</button>
+</form>
+
+<div id="risultati">{% include "_risultati.html" %}</div>
+{% endblock %}
